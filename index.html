@@ -1,0 +1,2679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayVerse - The Ultimate Gaming Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    <style>
+        /* CSS Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Roboto', sans-serif;
+        }
+
+        :root {
+            --primary: #00a2ff;
+            --primary-dark: #0088cc;
+            --secondary: #ff375f;
+            --dark: #121212;
+            --dark-light: #1e1e1e;
+            --dark-lighter: #2a2a2a;
+            --text: #ffffff;
+            --text-secondary: #b0b0b0;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --border: #333333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+            --sidebar-width: 260px;
+            --navbar-height: 70px;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        /* Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+            padding-top: var(--navbar-height);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--navbar-height);
+            background-color: var(--dark-light);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            margin-right: 40px;
+        }
+
+        .logo-icon {
+            color: var(--secondary);
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            background-color: var(--dark-lighter);
+            color: var(--text);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 162, 255, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            margin-left: 40px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+            background-color: rgba(0, 162, 255, 0.1);
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-left: auto;
+        }
+
+        .notification-btn, .messages-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .notification-btn:hover, .messages-btn:hover {
+            color: var(--primary);
+            background-color: rgba(0, 162, 255, 0.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--secondary);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--dark-light);
+            position: fixed;
+            left: 0;
+            top: var(--navbar-height);
+            bottom: 0;
+            padding: 24px 0;
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+        }
+
+        .sidebar-title {
+            padding: 0 24px 12px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 24px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-link:hover {
+            background-color: var(--dark-lighter);
+            color: var(--text);
+            border-left-color: var(--primary);
+        }
+
+        .sidebar-link.active {
+            background-color: rgba(0, 162, 255, 0.1);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        .sidebar-link i {
+            width: 24px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 24px;
+            transition: var(--transition);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            gap: 12px;
+        }
+
+        /* Game Cards Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background-color: var(--dark-light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+            border-color: var(--primary);
+        }
+
+        .game-thumbnail {
+            height: 160px;
+            width: 100%;
+            object-fit: cover;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .game-info {
+            padding: 20px;
+        }
+
+        .game-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .game-stats {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .player-count, .game-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .game-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .game-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .play-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .play-btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .like-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .like-btn:hover, .like-btn.liked {
+            color: var(--secondary);
+        }
+
+        /* Friends List */
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .friend-card {
+            background-color: var(--dark-light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .friend-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .friend-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--success);
+        }
+
+        .friend-avatar.offline {
+            border-color: var(--text-secondary);
+        }
+
+        .friend-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .friend-info h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .friend-status {
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--success);
+        }
+
+        .status-indicator.offline {
+            background-color: var(--text-secondary);
+        }
+
+        /* Chat Panel */
+        .chat-panel {
+            position: fixed;
+            bottom: 0;
+            right: 24px;
+            width: 350px;
+            background-color: var(--dark-light);
+            border-radius: 16px 16px 0 0;
+            box-shadow: var(--shadow);
+            z-index: 1001;
+            border: 1px solid var(--border);
+            display: none;
+        }
+
+        .chat-header {
+            padding: 16px;
+            background-color: var(--dark-lighter);
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .chat-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .chat-close:hover {
+            color: var(--secondary);
+            background-color: rgba(255, 55, 95, 0.1);
+        }
+
+        .chat-messages {
+            height: 300px;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 12px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .message.received {
+            background-color: var(--dark-lighter);
+            align-self: flex-start;
+        }
+
+        .message.sent {
+            background-color: var(--primary);
+            align-self: flex-end;
+        }
+
+        .chat-input-container {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            background-color: var(--dark-lighter);
+            color: var(--text);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Modals & Overlays */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1002;
+            padding: 20px;
+        }
+
+        .modal {
+            background-color: var(--dark-light);
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--secondary);
+            background-color: rgba(255, 55, 95, 0.1);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .modal-footer {
+            padding: 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--dark-lighter);
+            color: var(--text);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 162, 255, 0.2);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--dark-lighter);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--dark);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            opacity: 0.9;
+        }
+
+        /* Avatar Editor */
+        .avatar-editor {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .avatar-preview {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar-display {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            border: 4px solid var(--primary);
+        }
+
+        .avatar-controls {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .color-options, .clothing-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .color-option, .clothing-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .color-option:hover, .color-option.selected {
+            border-color: var(--text);
+            transform: scale(1.1);
+        }
+
+        .clothing-option {
+            border-radius: 8px;
+            background-color: var(--dark-lighter);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .clothing-option:hover, .clothing-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(0, 162, 255, 0.1);
+        }
+
+        /* Game Demo */
+        .game-demo-container {
+            background-color: var(--dark-light);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+
+        .game-canvas {
+            width: 100%;
+            height: 400px;
+            background-color: var(--dark);
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-object {
+            position: absolute;
+            background-color: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .game-score {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Marketplace */
+        .marketplace-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .item-card {
+            background-color: var(--dark-light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .item-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .item-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .item-price {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--warning);
+            font-weight: 600;
+            margin: 12px 0;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--dark-light);
+            color: var(--text);
+            padding: 16px 24px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1003;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        /* Settings Panel */
+        .settings-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--dark-lighter);
+            transition: var(--transition);
+            border-radius: 30px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide-up {
+            animation: slideUp 0.3s ease;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 16px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .main-content {
+                padding: 16px;
+            }
+
+            .chat-panel {
+                width: calc(100% - 32px);
+                right: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo span {
+                display: none;
+            }
+
+            .user-section {
+                gap: 12px;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .gap-12 {
+            gap: 12px;
+        }
+
+        .w-100 {
+            width: 100%;
+        }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, var(--dark-lighter) 25%, var(--dark-light) 50%, var(--dark-lighter) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 4px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-card {
+            height: 200px;
+            border-radius: var(--border-radius);
+        }
+
+        /* Coin Display */
+        .coin-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(243, 156, 18, 0.1);
+            padding: 8px 16px;
+            border-radius: 24px;
+            border: 1px solid rgba(243, 156, 18, 0.3);
+        }
+
+        .coin-icon {
+            color: var(--warning);
+        }
+
+        .coin-amount {
+            font-weight: 700;
+            color: var(--warning);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-gamepad logo-icon"></i>
+            <span>PlayVerse</span>
+        </a>
+        
+        <div class="search-bar">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search games, friends, and more...">
+        </div>
+        
+        <div class="nav-links">
+            <a href="#home" class="nav-link active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#discover" class="nav-link">
+                <i class="fas fa-compass"></i>
+                <span>Discover</span>
+            </a>
+            <a href="#avatar" class="nav-link" id="avatar-nav">
+                <i class="fas fa-user"></i>
+                <span>Avatar</span>
+            </a>
+            <a href="#friends" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>Friends</span>
+            </a>
+            <a href="#messages" class="nav-link" id="messages-nav">
+                <i class="fas fa-comments"></i>
+                <span>Messages</span>
+            </a>
+        </div>
+        
+        <div class="user-section">
+            <div class="coin-display">
+                <i class="fas fa-coins coin-icon"></i>
+                <span class="coin-amount" id="coin-balance">2,500</span>
+            </div>
+            
+            <button class="notification-btn" id="notification-btn">
+                <i class="fas fa-bell"></i>
+                <span class="badge">3</span>
+            </button>
+            
+            <button class="messages-btn" id="open-chat">
+                <i class="fas fa-comment-dots"></i>
+                <span class="badge">5</span>
+            </button>
+            
+            <div class="user-avatar" id="user-avatar-btn">
+                <img src="" alt="User Avatar" id="current-avatar">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-title">Main</div>
+            <a href="#home" class="sidebar-link active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#discover" class="sidebar-link">
+                <i class="fas fa-compass"></i>
+                <span>Discover</span>
+            </a>
+            <a href="#games" class="sidebar-link">
+                <i class="fas fa-gamepad"></i>
+                <span>Games</span>
+            </a>
+            <a href="#avatar" class="sidebar-link" id="sidebar-avatar">
+                <i class="fas fa-user-astronaut"></i>
+                <span>Avatar</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-section">
+            <div class="sidebar-title">Inventory</div>
+            <a href="#inventory" class="sidebar-link">
+                <i class="fas fa-tshirt"></i>
+                <span>Clothing</span>
+            </a>
+            <a href="#marketplace" class="sidebar-link">
+                <i class="fas fa-store"></i>
+                <span>Marketplace</span>
+            </a>
+            <a href="#achievements" class="sidebar-link">
+                <i class="fas fa-trophy"></i>
+                <span>Achievements</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-section">
+            <div class="sidebar-title">Social</div>
+            <a href="#friends" class="sidebar-link">
+                <i class="fas fa-user-friends"></i>
+                <span>Friends</span>
+                <span class="badge" style="margin-left: auto;">12</span>
+            </a>
+            <a href="#groups" class="sidebar-link">
+                <i class="fas fa-users"></i>
+                <span>Groups</span>
+            </a>
+            <a href="#chat" class="sidebar-link" id="sidebar-chat">
+                <i class="fas fa-comment"></i>
+                <span>Chat</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-section">
+            <div class="sidebar-title">Account</div>
+            <a href="#settings" class="sidebar-link" id="settings-btn">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+            <a href="#help" class="sidebar-link">
+                <i class="fas fa-question-circle"></i>
+                <span>Help</span>
+            </a>
+            <a href="#logout" class="sidebar-link" id="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <!-- Home Section -->
+        <section id="home-section">
+            <div class="section-header">
+                <h1 class="section-title">Popular Games</h1>
+                <a href="#discover" class="view-all">
+                    <span>View All</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="games-grid" id="games-grid">
+                <!-- Games will be loaded here via JavaScript -->
+            </div>
+            
+            <div class="section-header">
+                <h2 class="section-title">Game Demo</h2>
+            </div>
+            
+            <div class="game-demo-container">
+                <div class="game-score">Score: <span id="game-score">0</span></div>
+                <div class="game-canvas" id="game-canvas">
+                    <div class="game-object" id="game-object"></div>
+                </div>
+                <div class="game-controls">
+                    <button class="btn btn-primary" id="start-game">
+                        <i class="fas fa-play"></i>
+                        <span>Start Game</span>
+                    </button>
+                    <button class="btn btn-secondary" id="reset-game">
+                        <i class="fas fa-redo"></i>
+                        <span>Reset</span>
+                    </button>
+                    <div style="margin-left: auto;">
+                        <span>High Score: <span id="high-score">0</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-header">
+                <h2 class="section-title">Friends Online</h2>
+                <a href="#friends" class="view-all">
+                    <span>View All Friends</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="friends-grid" id="friends-grid">
+                <!-- Friends will be loaded here via JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Avatar Editor Section (Hidden by default) -->
+        <section id="avatar-section" class="hidden">
+            <div class="section-header">
+                <h1 class="section-title">Avatar Editor</h1>
+                <button class="btn btn-primary" id="save-avatar">
+                    <i class="fas fa-save"></i>
+                    <span>Save Avatar</span>
+                </button>
+            </div>
+            
+            <div class="avatar-editor">
+                <div class="avatar-preview">
+                    <div class="avatar-display" id="avatar-display">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <h3 id="avatar-username">Player123</h3>
+                    <div class="mt-20">
+                        <div class="coin-display">
+                            <i class="fas fa-coins coin-icon"></i>
+                            <span class="coin-amount" id="avatar-coins">2,500</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="avatar-controls">
+                    <div class="form-group">
+                        <label class="form-label">Skin Color</label>
+                        <div class="color-options" id="skin-colors">
+                            <!-- Skin colors loaded via JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Hair Color</label>
+                        <div class="color-options" id="hair-colors">
+                            <!-- Hair colors loaded via JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Clothing</label>
+                        <div class="clothing-options" id="clothing-options">
+                            <!-- Clothing options loaded via JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Accessories</label>
+                        <div class="clothing-options" id="accessory-options">
+                            <!-- Accessories loaded via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Marketplace Section (Hidden by default) -->
+        <section id="marketplace-section" class="hidden">
+            <div class="section-header">
+                <h1 class="section-title">Marketplace</h1>
+                <div class="coin-display">
+                    <i class="fas fa-coins coin-icon"></i>
+                    <span class="coin-amount" id="marketplace-coins">2,500</span>
+                </div>
+            </div>
+            
+            <div class="marketplace-grid" id="marketplace-grid">
+                <!-- Items loaded via JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Settings Section (Hidden by default) -->
+        <section id="settings-section" class="hidden">
+            <div class="section-header">
+                <h1 class="section-title">Settings</h1>
+            </div>
+            
+            <div class="settings-option">
+                <div>
+                    <h4>Dark Mode</h4>
+                    <p class="text-secondary">Enable dark theme</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="dark-mode-toggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <div class="settings-option">
+                <div>
+                    <h4>Sound Effects</h4>
+                    <p class="text-secondary">Enable game sound effects</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="sound-toggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <div class="settings-option">
+                <div>
+                    <h4>Notifications</h4>
+                    <p class="text-secondary">Receive friend and game notifications</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="notifications-toggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <div class="settings-option">
+                <div>
+                    <h4>Privacy Mode</h4>
+                    <p class="text-secondary">Hide your online status</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="privacy-toggle">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <div class="mt-20">
+                <button class="btn btn-primary w-100" id="save-settings">
+                    <i class="fas fa-save"></i>
+                    <span>Save Settings</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chat Panel -->
+    <div class="chat-panel" id="chat-panel">
+        <div class="chat-header" id="chat-header">
+            <h3><i class="fas fa-comment-dots"></i> Chat</h3>
+            <button class="chat-close" id="chat-close">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <!-- Messages loaded via JavaScript -->
+        </div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Type a message...">
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Welcome to PlayVerse</h2>
+                <button class="modal-close" id="close-login">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" id="login-username" placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Avatar Color</label>
+                    <div class="color-options" id="login-colors">
+                        <!-- Colors loaded via JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="guest-login">
+                    Play as Guest
+                </button>
+                <button class="btn btn-primary" id="submit-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Enter PlayVerse</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Avatar Modal -->
+    <div class="modal-overlay" id="avatar-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Your Avatar</h2>
+                <button class="modal-close" id="close-avatar-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="avatar-display" style="width: 150px; height: 150px; margin: 0 auto 20px;" id="modal-avatar">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+                <h3 class="text-center" id="modal-username">Player123</h3>
+                <div class="text-center mt-20">
+                    <div class="coin-display" style="display: inline-flex;">
+                        <i class="fas fa-coins coin-icon"></i>
+                        <span class="coin-amount" id="modal-coins">2,500</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="edit-avatar">
+                    <i class="fas fa-edit"></i>
+                    <span>Edit Avatar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <div>
+            <div id="toast-title">Success!</div>
+            <div id="toast-message">Action completed successfully.</div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ============================================
+        // PlayVerse Platform - Main Application
+        // ============================================
+        
+        // State Management
+        const AppState = {
+            user: null,
+            games: [],
+            friends: [],
+            messages: [],
+            marketplaceItems: [],
+            avatar: {
+                skinColor: '#ffdbac',
+                hairColor: '#8b4513',
+                clothing: 'tshirt',
+                accessory: 'none'
+            },
+            coins: 2500,
+            settings: {
+                darkMode: true,
+                sound: true,
+                notifications: true,
+                privacy: false
+            },
+            gameScore: 0,
+            highScore: 0,
+            gameActive: false
+        };
+
+        // DOM Elements
+        const DOM = {
+            // Main sections
+            homeSection: document.getElementById('home-section'),
+            avatarSection: document.getElementById('avatar-section'),
+            marketplaceSection: document.getElementById('marketplace-section'),
+            settingsSection: document.getElementById('settings-section'),
+            mainContent: document.getElementById('main-content'),
+            
+            // Games grid
+            gamesGrid: document.getElementById('games-grid'),
+            
+            // Friends grid
+            friendsGrid: document.getElementById('friends-grid'),
+            
+            // Marketplace grid
+            marketplaceGrid: document.getElementById('marketplace-grid'),
+            
+            // Game demo
+            gameCanvas: document.getElementById('game-canvas'),
+            gameObject: document.getElementById('game-object'),
+            gameScore: document.getElementById('game-score'),
+            highScore: document.getElementById('high-score'),
+            startGame: document.getElementById('start-game'),
+            resetGame: document.getElementById('reset-game'),
+            
+            // Avatar editor
+            avatarDisplay: document.getElementById('avatar-display'),
+            avatarUsername: document.getElementById('avatar-username'),
+            avatarCoins: document.getElementById('avatar-coins'),
+            skinColors: document.getElementById('skin-colors'),
+            hairColors: document.getElementById('hair-colors'),
+            clothingOptions: document.getElementById('clothing-options'),
+            accessoryOptions: document.getElementById('accessory-options'),
+            saveAvatar: document.getElementById('save-avatar'),
+            
+            // User avatar
+            currentAvatar: document.getElementById('current-avatar'),
+            userAvatarBtn: document.getElementById('user-avatar-btn'),
+            
+            // Chat
+            chatPanel: document.getElementById('chat-panel'),
+            chatMessages: document.getElementById('chat-messages'),
+            chatInput: document.getElementById('chat-input'),
+            openChat: document.getElementById('open-chat'),
+            chatClose: document.getElementById('chat-close'),
+            chatHeader: document.getElementById('chat-header'),
+            
+            // Modals
+            loginModal: document.getElementById('login-modal'),
+            closeLogin: document.getElementById('close-login'),
+            guestLogin: document.getElementById('guest-login'),
+            submitLogin: document.getElementById('submit-login'),
+            loginUsername: document.getElementById('login-username'),
+            loginColors: document.getElementById('login-colors'),
+            
+            avatarModal: document.getElementById('avatar-modal'),
+            closeAvatarModal: document.getElementById('close-avatar-modal'),
+            modalAvatar: document.getElementById('modal-avatar'),
+            modalUsername: document.getElementById('modal-username'),
+            modalCoins: document.getElementById('modal-coins'),
+            editAvatar: document.getElementById('edit-avatar'),
+            
+            // Toast
+            toast: document.getElementById('toast'),
+            toastTitle: document.getElementById('toast-title'),
+            toastMessage: document.getElementById('toast-message'),
+            
+            // Navigation
+            avatarNav: document.getElementById('avatar-nav'),
+            sidebarAvatar: document.getElementById('sidebar-avatar'),
+            messagesNav: document.getElementById('messages-nav'),
+            sidebarChat: document.getElementById('sidebar-chat'),
+            settingsBtn: document.getElementById('settings-btn'),
+            logoutBtn: document.getElementById('logout-btn'),
+            
+            // Coin display
+            coinBalance: document.getElementById('coin-balance'),
+            marketplaceCoins: document.getElementById('marketplace-coins'),
+            
+            // Settings
+            darkModeToggle: document.getElementById('dark-mode-toggle'),
+            soundToggle: document.getElementById('sound-toggle'),
+            notificationsToggle: document.getElementById('notifications-toggle'),
+            privacyToggle: document.getElementById('privacy-toggle'),
+            saveSettings: document.getElementById('save-settings')
+        };
+
+        // Initialize Application
+        class PlayVerseApp {
+            constructor() {
+                this.init();
+            }
+            
+            init() {
+                this.loadData();
+                this.setupEventListeners();
+                this.checkLogin();
+                this.renderGames();
+                this.renderFriends();
+                this.renderMarketplace();
+                this.setupGameDemo();
+                this.updateCoinDisplay();
+            }
+            
+            loadData() {
+                // Load games data
+                AppState.games = [
+                    {
+                        id: 1,
+                        title: "Space Adventures",
+                        description: "Explore distant galaxies and complete missions.",
+                        players: 12543,
+                        likes: 8921,
+                        thumbnail: "🚀",
+                        color: "#00a2ff"
+                    },
+                    {
+                        id: 2,
+                        title: "Medieval Kingdoms",
+                        description: "Build your kingdom and battle other players.",
+                        players: 8921,
+                        likes: 6543,
+                        thumbnail: "🏰",
+                        color: "#ff375f"
+                    },
+                    {
+                        id: 3,
+                        title: "Racing Extreme",
+                        description: "High-speed racing with custom vehicles.",
+                        players: 15632,
+                        likes: 11234,
+                        thumbnail: "🏎️",
+                        color: "#2ecc71"
+                    },
+                    {
+                        id: 4,
+                        title: "Zombie Survival",
+                        description: "Survive the zombie apocalypse with friends.",
+                        players: 23145,
+                        likes: 18765,
+                        thumbnail: "🧟",
+                        color: "#f39c12"
+                    },
+                    {
+                        id: 5,
+                        title: "Pirate Legends",
+                        description: "Sail the seas and search for treasure.",
+                        players: 9876,
+                        likes: 7654,
+                        thumbnail: "🏴‍☠️",
+                        color: "#9b59b6"
+                    },
+                    {
+                        id: 6,
+                        title: "Fantasy Heroes",
+                        description: "Join forces to defeat epic monsters.",
+                        players: 18765,
+                        likes: 15432,
+                        thumbnail: "⚔️",
+                        color: "#1abc9c"
+                    }
+                ];
+                
+                // Load friends data
+                AppState.friends = [
+                    {
+                        id: 1,
+                        name: "AlexJohnson",
+                        status: "online",
+                        avatar: "👨‍🚀",
+                        color: "#00a2ff"
+                    },
+                    {
+                        id: 2,
+                        name: "SarahGamer",
+                        status: "online",
+                        avatar: "👩‍💻",
+                        color: "#ff375f"
+                    },
+                    {
+                        id: 3,
+                        name: "MikePro",
+                        status: "offline",
+                        avatar: "🧙‍♂️",
+                        color: "#2ecc71"
+                    },
+                    {
+                        id: 4,
+                        name: "EmmaStar",
+                        status: "online",
+                        avatar: "👸",
+                        color: "#f39c12"
+                    },
+                    {
+                        id: 5,
+                        name: "CyberNinja",
+                        status: "offline",
+                        avatar: "🥷",
+                        color: "#9b59b6"
+                    },
+                    {
+                        id: 6,
+                        name: "GamerGirl",
+                        status: "online",
+                        avatar: "👩‍🎤",
+                        color: "#1abc9c"
+                    }
+                ];
+                
+                // Load marketplace items
+                AppState.marketplaceItems = [
+                    {
+                        id: 1,
+                        name: "Golden Helmet",
+                        price: 500,
+                        icon: "👑",
+                        type: "accessory"
+                    },
+                    {
+                        id: 2,
+                        name: "Jetpack",
+                        price: 1200,
+                        icon: "🚀",
+                        type: "accessory"
+                    },
+                    {
+                        id: 3,
+                        name: "Dragon Armor",
+                        price: 2500,
+                        icon: "🐉",
+                        type: "clothing"
+                    },
+                    {
+                        id: 4,
+                        name: "Rainbow Cape",
+                        price: 800,
+                        icon: "🌈",
+                        type: "clothing"
+                    },
+                    {
+                        id: 5,
+                        name: "Robot Companion",
+                        price: 1800,
+                        icon: "🤖",
+                        type: "accessory"
+                    },
+                    {
+                        id: 6,
+                        name: "Magic Wand",
+                        price: 750,
+                        icon: "✨",
+                        type: "accessory"
+                    },
+                    {
+                        id: 7,
+                        name: "Ninja Outfit",
+                        price: 1500,
+                        icon: "🥷",
+                        type: "clothing"
+                    },
+                    {
+                        id: 8,
+                        name: "Super Boots",
+                        price: 600,
+                        icon: "👢",
+                        type: "accessory"
+                    }
+                ];
+                
+                // Load messages
+                AppState.messages = [
+                    {
+                        id: 1,
+                        sender: "AlexJohnson",
+                        message: "Hey! Want to play Space Adventures?",
+                        time: "10:30 AM",
+                        type: "received"
+                    },
+                    {
+                        id: 2,
+                        sender: "You",
+                        message: "Sure, let's team up!",
+                        time: "10:32 AM",
+                        type: "sent"
+                    },
+                    {
+                        id: 3,
+                        sender: "SarahGamer",
+                        message: "I found a secret level in Medieval Kingdoms!",
+                        time: "Yesterday",
+                        type: "received"
+                    },
+                    {
+                        id: 4,
+                        sender: "You",
+                        message: "Wow! Can you show me?",
+                        time: "Yesterday",
+                        type: "sent"
+                    },
+                    {
+                        id: 5,
+                        sender: "MikePro",
+                        message: "Good game yesterday!",
+                        time: "2 days ago",
+                        type: "received"
+                    }
+                ];
+                
+                // Load from localStorage if available
+                const savedUser = localStorage.getItem('playverse_user');
+                const savedAvatar = localStorage.getItem('playverse_avatar');
+                const savedCoins = localStorage.getItem('playverse_coins');
+                const savedSettings = localStorage.getItem('playverse_settings');
+                const savedHighScore = localStorage.getItem('playverse_highscore');
+                
+                if (savedUser) {
+                    AppState.user = JSON.parse(savedUser);
+                }
+                
+                if (savedAvatar) {
+                    AppState.avatar = JSON.parse(savedAvatar);
+                }
+                
+                if (savedCoins) {
+                    AppState.coins = parseInt(savedCoins);
+                }
+                
+                if (savedSettings) {
+                    AppState.settings = JSON.parse(savedSettings);
+                }
+                
+                if (savedHighScore) {
+                    AppState.highScore = parseInt(savedHighScore);
+                    DOM.highScore.textContent = AppState.highScore;
+                }
+            }
+            
+            setupEventListeners() {
+                // Navigation
+                DOM.avatarNav.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showSection('avatar');
+                });
+                
+                DOM.sidebarAvatar.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showSection('avatar');
+                });
+                
+                DOM.settingsBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showSection('settings');
+                });
+                
+                DOM.messagesNav.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.toggleChat();
+                });
+                
+                DOM.sidebarChat.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.toggleChat();
+                });
+                
+                DOM.openChat.addEventListener('click', () => {
+                    this.toggleChat();
+                });
+                
+                DOM.chatClose.addEventListener('click', () => {
+                    DOM.chatPanel.style.display = 'none';
+                });
+                
+                DOM.chatHeader.addEventListener('click', () => {
+                    if (DOM.chatPanel.style.display === 'none') {
+                        DOM.chatPanel.style.display = 'block';
+                    }
+                });
+                
+                // User avatar
+                DOM.userAvatarBtn.addEventListener('click', () => {
+                    this.showAvatarModal();
+                });
+                
+                DOM.editAvatar.addEventListener('click', () => {
+                    this.hideModal('avatar-modal');
+                    this.showSection('avatar');
+                });
+                
+                // Avatar editor
+                DOM.saveAvatar.addEventListener('click', () => {
+                    this.saveAvatarChanges();
+                });
+                
+                // Game demo
+                DOM.startGame.addEventListener('click', () => {
+                    this.startGameDemo();
+                });
+                
+                DOM.resetGame.addEventListener('click', () => {
+                    this.resetGameDemo();
+                });
+                
+                // Chat input
+                DOM.chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' && DOM.chatInput.value.trim()) {
+                        this.sendMessage(DOM.chatInput.value.trim());
+                        DOM.chatInput.value = '';
+                    }
+                });
+                
+                // Login
+                DOM.closeLogin.addEventListener('click', () => {
+                    this.hideModal('login-modal');
+                });
+                
+                DOM.guestLogin.addEventListener('click', () => {
+                    this.loginAsGuest();
+                });
+                
+                DOM.submitLogin.addEventListener('click', () => {
+                    this.loginUser();
+                });
+                
+                DOM.loginUsername.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.loginUser();
+                    }
+                });
+                
+                // Avatar modal
+                DOM.closeAvatarModal.addEventListener('click', () => {
+                    this.hideModal('avatar-modal');
+                });
+                
+                // Logout
+                DOM.logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.logout();
+                });
+                
+                // Settings
+                DOM.saveSettings.addEventListener('click', () => {
+                    this.saveSettings();
+                });
+                
+                // Initialize login colors
+                this.renderLoginColors();
+                
+                // Initialize avatar editor
+                this.renderAvatarEditor();
+            }
+            
+            checkLogin() {
+                if (!AppState.user) {
+                    this.showModal('login-modal');
+                } else {
+                    this.updateUserDisplay();
+                }
+            }
+            
+            loginUser() {
+                const username = DOM.loginUsername.value.trim();
+                if (!username) {
+                    this.showToast('Error', 'Please enter a username');
+                    return;
+                }
+                
+                const selectedColor = document.querySelector('.color-option.selected')?.dataset.color || '#00a2ff';
+                
+                AppState.user = {
+                    username: username,
+                    joinDate: new Date().toLocaleDateString(),
+                    color: selectedColor
+                };
+                
+                localStorage.setItem('playverse_user', JSON.stringify(AppState.user));
+                
+                this.updateUserDisplay();
+                this.hideModal('login-modal');
+                this.showToast('Welcome!', `Hello ${username}, welcome to PlayVerse!`);
+            }
+            
+            loginAsGuest() {
+                const guestNames = ['SpaceExplorer', 'AdventureSeeker', 'GameMaster', 'PixelHero', 'CyberPlayer'];
+                const randomName = guestNames[Math.floor(Math.random() * guestNames.length)];
+                const colors = ['#00a2ff', '#ff375f', '#2ecc71', '#f39c12', '#9b59b6'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                AppState.user = {
+                    username: randomName,
+                    joinDate: new Date().toLocaleDateString(),
+                    color: randomColor,
+                    isGuest: true
+                };
+                
+                localStorage.setItem('playverse_user', JSON.stringify(AppState.user));
+                
+                this.updateUserDisplay();
+                this.hideModal('login-modal');
+                this.showToast('Welcome Guest!', `Hello ${randomName}, enjoy PlayVerse!`);
+            }
+            
+            logout() {
+                AppState.user = null;
+                localStorage.removeItem('playverse_user');
+                this.showModal('login-modal');
+                this.showSection('home');
+                this.showToast('Logged Out', 'You have been logged out successfully.');
+            }
+            
+            updateUserDisplay() {
+                if (AppState.user) {
+                    // Update avatar display
+                    DOM.avatarDisplay.innerHTML = `<i class="fas fa-user-astronaut"></i>`;
+                    DOM.avatarDisplay.style.backgroundColor = AppState.avatar.skinColor;
+                    DOM.avatarDisplay.style.color = AppState.avatar.hairColor;
+                    
+                    DOM.avatarUsername.textContent = AppState.user.username;
+                    
+                    // Update modal avatar
+                    DOM.modalAvatar.innerHTML = `<i class="fas fa-user-astronaut"></i>`;
+                    DOM.modalAvatar.style.backgroundColor = AppState.avatar.skinColor;
+                    DOM.modalAvatar.style.color = AppState.avatar.hairColor;
+                    DOM.modalUsername.textContent = AppState.user.username;
+                    
+                    // Update current avatar in navbar
+                    DOM.currentAvatar.style.backgroundColor = AppState.avatar.skinColor;
+                    DOM.currentAvatar.innerHTML = `<i class="fas fa-user-astronaut" style="color: ${AppState.avatar.hairColor}; font-size: 24px; line-height: 44px;"></i>`;
+                }
+            }
+            
+            renderLoginColors() {
+                const colors = ['#00a2ff', '#ff375f', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c'];
+                DOM.loginColors.innerHTML = '';
+                
+                colors.forEach(color => {
+                    const colorOption = document.createElement('div');
+                    colorOption.className = 'color-option';
+                    colorOption.style.backgroundColor = color;
+                    colorOption.dataset.color = color;
+                    
+                    if (color === '#00a2ff') {
+                        colorOption.classList.add('selected');
+                    }
+                    
+                    colorOption.addEventListener('click', () => {
+                        document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+                        colorOption.classList.add('selected');
+                    });
+                    
+                    DOM.loginColors.appendChild(colorOption);
+                });
+            }
+            
+            renderGames() {
+                DOM.gamesGrid.innerHTML = '';
+                
+                AppState.games.forEach(game => {
+                    const gameCard = document.createElement('div');
+                    gameCard.className = 'game-card';
+                    
+                    const isLiked = localStorage.getItem(`game_${game.id}_liked`) === 'true';
+                    
+                    gameCard.innerHTML = `
+                        <div class="game-thumbnail" style="background: linear-gradient(45deg, ${game.color}, ${game.color}80);">
+                            <span style="font-size: 64px;">${game.thumbnail}</span>
+                        </div>
+                        <div class="game-info">
+                            <div class="game-title">
+                                <span>${game.title}</span>
+                                <button class="like-btn ${isLiked ? 'liked' : ''}" data-id="${game.id}">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="game-stats">
+                                <div class="player-count">
+                                    <i class="fas fa-users"></i>
+                                    <span>${this.formatNumber(game.players)}</span>
+                                </div>
+                                <div class="game-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>${(game.likes / 1000).toFixed(1)}K</span>
+                                </div>
+                            </div>
+                            <div class="game-description">
+                                ${game.description}
+                            </div>
+                            <div class="game-actions">
+                                <button class="play-btn" data-id="${game.id}">
+                                    <i class="fas fa-play"></i>
+                                    <span>Play Now</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    DOM.gamesGrid.appendChild(gameCard);
+                    
+                    // Add event listeners
+                    const likeBtn = gameCard.querySelector('.like-btn');
+                    likeBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        this.toggleGameLike(game.id, likeBtn);
+                    });
+                    
+                    const playBtn = gameCard.querySelector('.play-btn');
+                    playBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        this.playGame(game.id);
+                    });
+                });
+            }
+            
+            renderFriends() {
+                DOM.friendsGrid.innerHTML = '';
+                
+                AppState.friends.forEach(friend => {
+                    const friendCard = document.createElement('div');
+                    friendCard.className = 'friend-card';
+                    
+                    friendCard.innerHTML = `
+                        <div class="friend-avatar ${friend.status === 'offline' ? 'offline' : ''}">
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 32px; background-color: ${friend.color}40; color: ${friend.color}">
+                                ${friend.avatar}
+                            </div>
+                        </div>
+                        <div class="friend-info">
+                            <h4>${friend.name}</h4>
+                            <div class="friend-status">
+                                <span class="status-indicator ${friend.status === 'offline' ? 'offline' : ''}"></span>
+                                <span>${friend.status === 'online' ? 'Online Now' : 'Last seen 2h ago'}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    DOM.friendsGrid.appendChild(friendCard);
+                    
+                    // Add click event to open chat
+                    friendCard.addEventListener('click', () => {
+                        this.openChatWithFriend(friend.name);
+                    });
+                });
+            }
+            
+            renderMarketplace() {
+                DOM.marketplaceGrid.innerHTML = '';
+                
+                AppState.marketplaceItems.forEach(item => {
+                    const itemCard = document.createElement('div');
+                    itemCard.className = 'item-card';
+                    
+                    const owned = localStorage.getItem(`item_${item.id}_owned`) === 'true';
+                    
+                    itemCard.innerHTML = `
+                        <div class="item-icon">${item.icon}</div>
+                        <h4>${item.name}</h4>
+                        <div class="item-price">
+                            <i class="fas fa-coins"></i>
+                            <span>${item.price}</span>
+                        </div>
+                        <button class="btn ${owned ? 'btn-secondary' : 'btn-primary'} w-100" data-id="${item.id}" ${owned ? 'disabled' : ''}>
+                            ${owned ? '<i class="fas fa-check"></i> Owned' : 'Buy Now'}
+                        </button>
+                    `;
+                    
+                    DOM.marketplaceGrid.appendChild(itemCard);
+                    
+                    if (!owned) {
+                        const buyBtn = itemCard.querySelector('button');
+                        buyBtn.addEventListener('click', () => {
+                            this.buyItem(item.id, item.price, item.name);
+                        });
+                    }
+                });
+            }
+            
+            renderAvatarEditor() {
+                // Skin colors
+                const skinColors = ['#ffdbac', '#f1c27d', '#e0ac69', '#c68642', '#8d5524'];
+                DOM.skinColors.innerHTML = '';
+                
+                skinColors.forEach(color => {
+                    const colorOption = document.createElement('div');
+                    colorOption.className = `color-option ${AppState.avatar.skinColor === color ? 'selected' : ''}`;
+                    colorOption.style.backgroundColor = color;
+                    colorOption.dataset.color = color;
+                    colorOption.dataset.type = 'skin';
+                    
+                    colorOption.addEventListener('click', () => {
+                        this.selectAvatarColor('skin', color);
+                    });
+                    
+                    DOM.skinColors.appendChild(colorOption);
+                });
+                
+                // Hair colors
+                const hairColors = ['#8b4513', '#000000', '#ffffff', '#d2691e', '#ffd700'];
+                DOM.hairColors.innerHTML = '';
+                
+                hairColors.forEach(color => {
+                    const colorOption = document.createElement('div');
+                    colorOption.className = `color-option ${AppState.avatar.hairColor === color ? 'selected' : ''}`;
+                    colorOption.style.backgroundColor = color;
+                    colorOption.dataset.color = color;
+                    colorOption.dataset.type = 'hair';
+                    
+                    colorOption.addEventListener('click', () => {
+                        this.selectAvatarColor('hair', color);
+                    });
+                    
+                    DOM.hairColors.appendChild(colorOption);
+                });
+                
+                // Clothing options
+                const clothingOptions = [
+                    { id: 'tshirt', icon: '👕', name: 'T-Shirt' },
+                    { id: 'jacket', icon: '🧥', name: 'Jacket' },
+                    { id: 'armor', icon: '🛡️', name: 'Armor' },
+                    { id: 'hoodie', icon: '🧣', name: 'Hoodie' }
+                ];
+                
+                DOM.clothingOptions.innerHTML = '';
+                
+                clothingOptions.forEach(item => {
+                    const option = document.createElement('div');
+                    option.className = `clothing-option ${AppState.avatar.clothing === item.id ? 'selected' : ''}`;
+                    option.dataset.id = item.id;
+                    option.dataset.type = 'clothing';
+                    option.title = item.name;
+                    option.innerHTML = item.icon;
+                    
+                    option.addEventListener('click', () => {
+                        this.selectAvatarItem('clothing', item.id);
+                    });
+                    
+                    DOM.clothingOptions.appendChild(option);
+                });
+                
+                // Accessory options
+                const accessoryOptions = [
+                    { id: 'none', icon: '❌', name: 'None' },
+                    { id: 'glasses', icon: '👓', name: 'Glasses' },
+                    { id: 'hat', icon: '🧢', name: 'Hat' },
+                    { id: 'watch', icon: '⌚', name: 'Watch' }
+                ];
+                
+                DOM.accessoryOptions.innerHTML = '';
+                
+                accessoryOptions.forEach(item => {
+                    const option = document.createElement('div');
+                    option.className = `clothing-option ${AppState.avatar.accessory === item.id ? 'selected' : ''}`;
+                    option.dataset.id = item.id;
+                    option.dataset.type = 'accessory';
+                    option.title = item.name;
+                    option.innerHTML = item.icon;
+                    
+                    option.addEventListener('click', () => {
+                        this.selectAvatarItem('accessory', item.id);
+                    });
+                    
+                    DOM.accessoryOptions.appendChild(option);
+                });
+                
+                // Update avatar display
+                this.updateAvatarDisplay();
+            }
+            
+            selectAvatarColor(type, color) {
+                AppState.avatar[`${type}Color`] = color;
+                
+                // Update UI
+                document.querySelectorAll(`.color-option[data-type="${type}"]`).forEach(opt => {
+                    opt.classList.remove('selected');
+                    if (opt.dataset.color === color) {
+                        opt.classList.add('selected');
+                    }
+                });
+                
+                this.updateAvatarDisplay();
+            }
+            
+            selectAvatarItem(type, id) {
+                AppState.avatar[type] = id;
+                
+                // Update UI
+                document.querySelectorAll(`.clothing-option[data-type="${type}"]`).forEach(opt => {
+                    opt.classList.remove('selected');
+                    if (opt.dataset.id === id) {
+                        opt.classList.add('selected');
+                    }
+                });
+                
+                this.updateAvatarDisplay();
+            }
+            
+            updateAvatarDisplay() {
+                DOM.avatarDisplay.style.backgroundColor = AppState.avatar.skinColor;
+                DOM.avatarDisplay.style.color = AppState.avatar.hairColor;
+                
+                // Update navbar avatar
+                DOM.currentAvatar.style.backgroundColor = AppState.avatar.skinColor;
+                DOM.currentAvatar.innerHTML = `<i class="fas fa-user-astronaut" style="color: ${AppState.avatar.hairColor}; font-size: 24px; line-height: 44px;"></i>`;
+                
+                // Update modal avatar
+                DOM.modalAvatar.style.backgroundColor = AppState.avatar.skinColor;
+                DOM.modalAvatar.style.color = AppState.avatar.hairColor;
+            }
+            
+            saveAvatarChanges() {
+                localStorage.setItem('playverse_avatar', JSON.stringify(AppState.avatar));
+                this.showToast('Avatar Saved', 'Your avatar changes have been saved!');
+            }
+            
+            setupGameDemo() {
+                DOM.gameObject.style.display = 'none';
+                
+                // Click game object
+                DOM.gameObject.addEventListener('click', () => {
+                    if (AppState.gameActive) {
+                        AppState.gameScore++;
+                        DOM.gameScore.textContent = AppState.gameScore;
+                        
+                        // Move object to random position
+                        this.moveGameObject();
+                        
+                        // Update high score
+                        if (AppState.gameScore > AppState.highScore) {
+                            AppState.highScore = AppState.gameScore;
+                            DOM.highScore.textContent = AppState.highScore;
+                            localStorage.setItem('playverse_highscore', AppState.highScore.toString());
+                        }
+                    }
+                });
+            }
+            
+            startGameDemo() {
+                if (AppState.gameActive) return;
+                
+                AppState.gameActive = true;
+                AppState.gameScore = 0;
+                DOM.gameScore.textContent = '0';
+                
+                DOM.gameObject.style.display = 'block';
+                DOM.gameObject.style.width = '60px';
+                DOM.gameObject.style.height = '60px';
+                DOM.gameObject.style.backgroundColor = '#ff375f';
+                
+                // Position object
+                this.moveGameObject();
+                
+                // Game timer
+                setTimeout(() => {
+                    this.endGameDemo();
+                }, 30000); // 30 seconds
+                
+                DOM.startGame.disabled = true;
+                DOM.startGame.innerHTML = '<i class="fas fa-play"></i><span>Game in Progress...</span>';
+                
+                this.showToast('Game Started', 'Click the red circle as many times as you can in 30 seconds!');
+            }
+            
+            moveGameObject() {
+                const canvasWidth = DOM.gameCanvas.clientWidth;
+                const canvasHeight = DOM.gameCanvas.clientHeight;
+                const objectSize = 60;
+                
+                const x = Math.floor(Math.random() * (canvasWidth - objectSize));
+                const y = Math.floor(Math.random() * (canvasHeight - objectSize));
+                
+                DOM.gameObject.style.left = `${x}px`;
+                DOM.gameObject.style.top = `${y}px`;
+            }
+            
+            endGameDemo() {
+                AppState.gameActive = false;
+                DOM.gameObject.style.display = 'none';
+                
+                DOM.startGame.disabled = false;
+                DOM.startGame.innerHTML = '<i class="fas fa-play"></i><span>Start Game</span>';
+                
+                this.showToast('Game Over!', `Your score: ${AppState.gameScore}. High score: ${AppState.highScore}`);
+            }
+            
+            resetGameDemo() {
+                AppState.gameActive = false;
+                AppState.gameScore = 0;
+                DOM.gameScore.textContent = '0';
+                DOM.gameObject.style.display = 'none';
+                
+                DOM.startGame.disabled = false;
+                DOM.startGame.innerHTML = '<i class="fas fa-play"></i><span>Start Game</span>';
+            }
+            
+            toggleChat() {
+                if (DOM.chatPanel.style.display === 'block') {
+                    DOM.chatPanel.style.display = 'none';
+                } else {
+                    DOM.chatPanel.style.display = 'block';
+                    this.renderChatMessages();
+                    DOM.chatMessages.scrollTop = DOM.chatMessages.scrollHeight;
+                }
+            }
+            
+            renderChatMessages() {
+                DOM.chatMessages.innerHTML = '';
+                
+                AppState.messages.forEach(msg => {
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = `message ${msg.type}`;
+                    
+                    if (msg.type === 'received') {
+                        messageDiv.innerHTML = `
+                            <strong>${msg.sender}</strong>
+                            <p>${msg.message}</p>
+                            <small>${msg.time}</small>
+                        `;
+                    } else {
+                        messageDiv.innerHTML = `
+                            <p>${msg.message}</p>
+                            <small>${msg.time}</small>
+                        `;
+                    }
+                    
+                    DOM.chatMessages.appendChild(messageDiv);
+                });
+            }
+            
+            sendMessage(text) {
+                const newMessage = {
+                    id: AppState.messages.length + 1,
+                    sender: "You",
+                    message: text,
+                    time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                    type: "sent"
+                };
+                
+                AppState.messages.push(newMessage);
+                
+                // Add received response after delay
+                setTimeout(() => {
+                    const responses = [
+                        "That's awesome!",
+                        "Let's play together soon!",
+                        "I just got a new high score!",
+                        "Check out this new game I found!",
+                        "Thanks for the message!"
+                    ];
+                    
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    
+                    const responseMessage = {
+                        id: AppState.messages.length + 1,
+                        sender: AppState.friends[Math.floor(Math.random() * AppState.friends.length)].name,
+                        message: randomResponse,
+                        time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                        type: "received"
+                    };
+                    
+                    AppState.messages.push(responseMessage);
+                    this.renderChatMessages();
+                    DOM.chatMessages.scrollTop = DOM.chatMessages.scrollHeight;
+                }, 1000);
+                
+                this.renderChatMessages();
+                DOM.chatMessages.scrollTop = DOM.chatMessages.scrollHeight;
+            }
+            
+            openChatWithFriend(friendName) {
+                DOM.chatPanel.style.display = 'block';
+                this.renderChatMessages();
+                DOM.chatMessages.scrollTop = DOM.chatMessages.scrollHeight;
+                DOM.chatInput.focus();
+                
+                // Add greeting message
+                setTimeout(() => {
+                    const greeting = `Hi ${friendName}! 👋`;
+                    this.sendMessage(greeting);
+                }, 500);
+            }
+            
+            buyItem(itemId, price, itemName) {
+                if (AppState.coins < price) {
+                    this.showToast('Not Enough Coins', `You need ${price - AppState.coins} more coins to buy ${itemName}`);
+                    return;
+                }
+                
+                AppState.coins -= price;
+                localStorage.setItem(`item_${itemId}_owned`, 'true');
+                localStorage.setItem('playverse_coins', AppState.coins.toString());
+                
+                this.updateCoinDisplay();
+                this.renderMarketplace();
+                
+                this.showToast('Purchase Successful!', `You bought ${itemName} for ${price} coins`);
+                
+                // Add achievement
+                this.unlockAchievement(`Bought ${itemName}`);
+            }
+            
+            updateCoinDisplay() {
+                DOM.coinBalance.textContent = this.formatNumber(AppState.coins);
+                DOM.avatarCoins.textContent = this.formatNumber(AppState.coins);
+                DOM.marketplaceCoins.textContent = this.formatNumber(AppState.coins);
+                DOM.modalCoins.textContent = this.formatNumber(AppState.coins);
+            }
+            
+            saveSettings() {
+                AppState.settings.darkMode = DOM.darkModeToggle.checked;
+                AppState.settings.sound = DOM.soundToggle.checked;
+                AppState.settings.notifications = DOM.notificationsToggle.checked;
+                AppState.settings.privacy = DOM.privacyToggle.checked;
+                
+                localStorage.setItem('playverse_settings', JSON.stringify(AppState.settings));
+                
+                this.showToast('Settings Saved', 'Your preferences have been updated');
+            }
+            
+            playGame(gameId) {
+                const game = AppState.games.find(g => g.id === gameId);
+                if (game) {
+                    this.showToast('Launching Game', `${game.title} is loading...`);
+                    
+                    // Simulate game loading
+                    setTimeout(() => {
+                        this.showToast('Game Started', `Enjoy playing ${game.title}!`);
+                        
+                        // Add coins for playing
+                        AppState.coins += 50;
+                        localStorage.setItem('playverse_coins', AppState.coins.toString());
+                        this.updateCoinDisplay();
+                        
+                        // Add achievement
+                        this.unlockAchievement(`Played ${game.title}`);
+                    }, 1500);
+                }
+            }
+            
+            toggleGameLike(gameId, likeBtn) {
+                const isLiked = likeBtn.classList.contains('liked');
+                
+                if (isLiked) {
+                    likeBtn.classList.remove('liked');
+                    localStorage.removeItem(`game_${gameId}_liked`);
+                    this.showToast('Game Unliked', 'Removed from your favorites');
+                } else {
+                    likeBtn.classList.add('liked');
+                    localStorage.setItem(`game_${gameId}_liked`, 'true');
+                    this.showToast('Game Liked!', 'Added to your favorites');
+                    
+                    // Add coins for liking
+                    AppState.coins += 10;
+                    localStorage.setItem('playverse_coins', AppState.coins.toString());
+                    this.updateCoinDisplay();
+                }
+            }
+            
+            showSection(sectionName) {
+                // Hide all sections
+                DOM.homeSection.classList.add('hidden');
+                DOM.avatarSection.classList.add('hidden');
+                DOM.marketplaceSection.classList.add('hidden');
+                DOM.settingsSection.classList.add('hidden');
+                
+                // Show selected section
+                switch(sectionName) {
+                    case 'home':
+                        DOM.homeSection.classList.remove('hidden');
+                        break;
+                    case 'avatar':
+                        DOM.avatarSection.classList.remove('hidden');
+                        this.renderAvatarEditor();
+                        break;
+                    case 'marketplace':
+                        DOM.marketplaceSection.classList.remove('hidden');
+                        break;
+                    case 'settings':
+                        DOM.settingsSection.classList.remove('hidden');
+                        this.loadSettingsToUI();
+                        break;
+                }
+                
+                // Update active nav links
+                document.querySelectorAll('.nav-link, .sidebar-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+            }
+            
+            loadSettingsToUI() {
+                DOM.darkModeToggle.checked = AppState.settings.darkMode;
+                DOM.soundToggle.checked = AppState.settings.sound;
+                DOM.notificationsToggle.checked = AppState.settings.notifications;
+                DOM.privacyToggle.checked = AppState.settings.privacy;
+            }
+            
+            showModal(modalId) {
+                document.getElementById(modalId).style.display = 'flex';
+            }
+            
+            hideModal(modalId) {
+                document.getElementById(modalId).style.display = 'none';
+            }
+            
+            showAvatarModal() {
+                DOM.modalAvatar.style.backgroundColor = AppState.avatar.skinColor;
+                DOM.modalAvatar.style.color = AppState.avatar.hairColor;
+                DOM.modalUsername.textContent = AppState.user.username;
+                DOM.modalCoins.textContent = this.formatNumber(AppState.coins);
+                this.showModal('avatar-modal');
+            }
+            
+            showToast(title, message) {
+                DOM.toastTitle.textContent = title;
+                DOM.toastMessage.textContent = message;
+                DOM.toast.classList.add('show');
+                
+                setTimeout(() => {
+                    DOM.toast.classList.remove('show');
+                }, 3000);
+            }
+            
+            unlockAchievement(achievementName) {
+                // In a real app, you would save achievements
+                console.log(`Achievement unlocked: ${achievementName}`);
+                
+                // Show toast for achievement
+                setTimeout(() => {
+                    this.showToast('Achievement Unlocked!', `You earned: ${achievementName}`);
+                }, 500);
+            }
+            
+            formatNumber(num) {
+                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            }
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.PlayVerse = new PlayVerseApp();
+        });
+    </script>
+</body>
+</html>
